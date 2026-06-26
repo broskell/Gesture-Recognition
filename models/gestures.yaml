@@ -1,0 +1,165 @@
+# HandGesture Studio Gestures Database
+# Format description:
+# Each gesture must define:
+#   name: string (display name)
+#   finger_states:
+#     thumb:  OPEN | CLOSED | ANY
+#     index:  OPEN | CLOSED | ANY
+#     middle: OPEN | CLOSED | ANY
+#     ring:   OPEN | CLOSED | ANY
+#     pinky:  OPEN | CLOSED | ANY
+#   distance_constraints: (optional list of rules)
+#     - joint_a: integer (0-21)
+#       joint_b: integer (0-21)
+#       operator: less_than | greater_than
+#       threshold: float (relative to hand scale: distance between wrist 0 and middle MCP 9)
+#   orientation_constraints: (optional list of rules)
+#     - joint_a: integer (0-21)
+#       joint_b: integer (0-21)
+#       axis: x | y
+#       operator: less_than | greater_than  # e.g., A's coord less_than B's coord
+
+- name: "Open Palm"
+  finger_states:
+    thumb: OPEN
+    index: OPEN
+    middle: OPEN
+    ring: OPEN
+    pinky: OPEN
+
+- name: "Five Fingers"
+  finger_states:
+    thumb: OPEN
+    index: OPEN
+    middle: OPEN
+    ring: OPEN
+    pinky: OPEN
+
+- name: "Closed Fist"
+  finger_states:
+    thumb: CLOSED
+    index: CLOSED
+    middle: CLOSED
+    ring: CLOSED
+    pinky: CLOSED
+
+- name: "Thumbs Up"
+  finger_states:
+    thumb: OPEN
+    index: CLOSED
+    middle: CLOSED
+    ring: CLOSED
+    pinky: CLOSED
+  orientation_constraints:
+    - joint_a: 4   # THUMB_TIP
+      joint_b: 2   # THUMB_MCP
+      axis: y
+      operator: less_than  # Tip is above MCP in image space (y decreases upwards)
+
+- name: "Thumbs Down"
+  finger_states:
+    thumb: OPEN
+    index: CLOSED
+    middle: CLOSED
+    ring: CLOSED
+    pinky: CLOSED
+  orientation_constraints:
+    - joint_a: 4   # THUMB_TIP
+      joint_b: 2   # THUMB_MCP
+      axis: y
+      operator: greater_than # Tip is below MCP
+
+- name: "Peace"
+  finger_states:
+    thumb: CLOSED
+    index: OPEN
+    middle: OPEN
+    ring: CLOSED
+    pinky: CLOSED
+
+- name: "Victory"
+  finger_states:
+    thumb: OPEN
+    index: OPEN
+    middle: OPEN
+    ring: CLOSED
+    pinky: CLOSED
+  distance_constraints:
+    - joint_a: 8   # INDEX_TIP
+      joint_b: 12  # MIDDLE_TIP
+      operator: greater_than
+      threshold: 0.35  # Tip separation for 'V' shape
+
+- name: "Point"
+  finger_states:
+    thumb: CLOSED
+    index: OPEN
+    middle: CLOSED
+    ring: CLOSED
+    pinky: CLOSED
+
+- name: "Rock"
+  finger_states:
+    thumb: CLOSED
+    index: OPEN
+    middle: CLOSED
+    ring: CLOSED
+    pinky: OPEN
+
+- name: "OK"
+  finger_states:
+    thumb: ANY
+    index: ANY
+    middle: OPEN
+    ring: OPEN
+    pinky: OPEN
+  distance_constraints:
+    - joint_a: 4   # THUMB_TIP
+      joint_b: 8   # INDEX_TIP
+      operator: less_than
+      threshold: 0.25  # Tips touching to form a circle
+
+- name: "Pinch"
+  finger_states:
+    thumb: ANY
+    index: ANY
+    middle: CLOSED
+    ring: CLOSED
+    pinky: CLOSED
+  distance_constraints:
+    - joint_a: 4   # THUMB_TIP
+      joint_b: 8   # INDEX_TIP
+      operator: less_than
+      threshold: 0.25  # Tips touching
+
+- name: "Three Fingers"
+  finger_states:
+    thumb: CLOSED
+    index: OPEN
+    middle: OPEN
+    ring: OPEN
+    pinky: CLOSED
+
+- name: "Four Fingers"
+  finger_states:
+    thumb: CLOSED
+    index: OPEN
+    middle: OPEN
+    ring: OPEN
+    pinky: OPEN
+
+- name: "Call Me"
+  finger_states:
+    thumb: OPEN
+    index: CLOSED
+    middle: CLOSED
+    ring: CLOSED
+    pinky: OPEN
+
+- name: "Love Sign"
+  finger_states:
+    thumb: OPEN
+    index: OPEN
+    middle: CLOSED
+    ring: CLOSED
+    pinky: OPEN
